@@ -18,7 +18,7 @@ Why a senior engineer cares: "the agent ignored our rule" is often "the agent ne
 
 ## Theory
 
-**Load order.** Claude Code loads instruction files from the broadest scope to the most specific: the managed policy file, then the user file, then `CLAUDE.md` (or `.claude/CLAUDE.md`) and `CLAUDE.local.md` in every directory from the filesystem root down to the working directory. Within one directory, `CLAUDE.local.md` comes after `CLAUDE.md`. Files in subdirectories below the working directory are not loaded at launch: each one loads the first time the agent reads or edits a file in that subdirectory.
+**Load order.** Claude Code loads instruction files from the broadest scope to the most specific: the managed policy file, then the user file, then `CLAUDE.md` (or `.claude/CLAUDE.md`) and `CLAUDE.local.md` in every directory from the filesystem root down to the working directory. Within one directory, `CLAUDE.local.md` comes after `CLAUDE.md`. Files in subdirectories below the working directory are not loaded at launch: each one loads the first time the agent reads, writes or edits a file in that subdirectory.
 
 Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
 
@@ -83,7 +83,7 @@ Implement the **precedence resolver** in `index.ts`. `ancestors(dir)` is given.
 - `loadOrder(cwd, existing, touched)`: the files a session loads, in order, using only files in `existing` and never the same file twice:
   1. `MANAGED`, then `USER`.
   2. For each ancestor of `cwd`, root first: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md` (the kit's order within one directory; the docs only fix that `CLAUDE.local.md` comes after `CLAUDE.md`).
-  3. If step 2 found none of those three names in any ancestor, load each ancestor's `AGENTS.md` instead.
+  3. If step 2 found none of those three names in any ancestor, load each ancestor's `AGENTS.md` instead. (The kit models only an `AGENTS.md` in each ancestor; it leaves out `.claude/AGENTS.md` and a subdirectory's `AGENTS.md` loaded on demand.)
   4. For each touched file below `cwd`, in order: `CLAUDE.md` then `CLAUDE.local.md` in each directory from just below `cwd` down to the file's own directory. Files outside `cwd` add nothing.
 - `effectivePolicy(statements)`: apply the "add, never relax" rule in load order. The first statement sets a topic; a later `require` or `forbid` replaces an `allow`; a later `allow` after `require` or `forbid` is a `relaxation`; `require` after `forbid` (or the reverse) is a `conflict`. Refused statements leave the earlier one standing and produce a problem naming both sources.
 

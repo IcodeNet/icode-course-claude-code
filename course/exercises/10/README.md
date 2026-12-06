@@ -28,7 +28,7 @@ Why a senior engineer cares: skills are how a team's way of working becomes reus
 
 **Where skills live.** Project skills sit in `.claude/skills/<name>/SKILL.md` and travel with the repository; personal skills sit in `~/.claude/skills/<name>/SKILL.md`; plugins can bring more. A skill folder can also hold supporting files (templates, reference notes, scripts) that the body points to and that load only when needed.
 
-**The frontmatter.** It must start on the very first line with `---`; otherwise Claude Code does not read it at all. The fields this step uses:
+**The frontmatter.** Start it on the very first line with `---`: the skills docs say Claude Code reads the frontmatter only when the opening `---` is the file's first line. The fields this step uses:
 
 | Field | Purpose |
 | --- | --- |
@@ -37,7 +37,7 @@ Why a senior engineer cares: skills are how a team's way of working becomes reus
 | `when_to_use` | Extra trigger phrases or example requests |
 | `disable-model-invocation` | `true` means only a person can run it, with `/name` |
 
-Unknown fields are ignored without an error, so a misspelt field silently does nothing.
+The skills docs say a field Claude Code doesn't recognise is ignored without an error, so check field names: a misspelt one does nothing and nothing tells you.
 
 Source: [Extend Claude with skills](https://code.claude.com/docs/en/skills).
 

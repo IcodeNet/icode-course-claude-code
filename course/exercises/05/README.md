@@ -34,7 +34,7 @@ Source: [How Claude remembers your project](https://code.claude.com/docs/en/memo
 
 Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
 
-**AGENTS.md and CLAUDE.md together.** Claude Code can read an `AGENTS.md` as the project's instructions when there is no `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. When a `CLAUDE.md` exists, Claude Code reads that instead. Reading `AGENTS.md` directly also needs a recent Claude Code version, and some sessions cannot do it at all. So the dependable pattern, which works in every case, is the one-line `CLAUDE.md` that imports `AGENTS.md`. Other agents read `AGENTS.md` directly.
+**AGENTS.md and CLAUDE.md together.** Claude Code can read an `AGENTS.md` as the project's instructions when there is no `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. When a `CLAUDE.md` exists, Claude Code reads that instead. Reading `AGENTS.md` directly also needs Claude Code v2.1.277 or later, and some sessions cannot do it at all. So the dependable pattern, which works in every case, is the one-line `CLAUDE.md` that imports `AGENTS.md`. Other agents read `AGENTS.md` directly.
 
 Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
 
