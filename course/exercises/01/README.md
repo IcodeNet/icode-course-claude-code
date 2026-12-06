@@ -24,7 +24,7 @@ Why a senior engineer cares: an agent that writes good code but cannot be truste
 
 ## Theory
 
-**A repository can be a head office for agents.** The idea at the heart of this course is simple: keep the rules, the plans, the open questions for the owner and the notes between sessions in one git repository. Every agent session starts by reading it and ends by writing to it. Because the state lives in files rather than in one chat's memory, a fresh session, a different agent or a person can pick up exactly where the last one stopped. The kit you build checks the minimum a head office needs:
+**A repository can be a head office for agents.** The idea at the heart of this course is simple: keep the rules, the plans, the open questions for the owner and the notes between sessions in one git repository. Every agent session starts by reading it and ends by writing to it. Because the state lives in files rather than in one chat's memory, a fresh session, a different agent or a person can pick up exactly where the last one stopped. The main parts of a head office (the kit check you write today looks for the first five, plus `PAUSE`):
 
 | Path | What it is for |
 | --- | --- |
@@ -34,10 +34,12 @@ Why a senior engineer cares: an agent that writes good code but cannot be truste
 | `queue/` | One file per question waiting for the owner, each with a recommended default |
 | `handoffs/` | Dated notes: what is done, what is in flight, the exact next step |
 | `PAUSE` | When present at the root, every agent stops. Only the owner creates or removes it |
+| `rules/autonomy.md` | The **level of autonomy**: how far agents may act on their own, from level 0 (a person merges everything) upwards. Only the owner raises it |
+| `rules/scheduling.md` | Whether **continuous mode** is on: the owner's opt-in for scheduled checks that keep work moving unattended (Module 5) |
 
 **How this course works.** Each step is a lesson (this page), a starter shown as **Starter**, tests, and a reference solution shown as **Solution**. You edit your own copy in **Your code** and press **Run tests**. A starter always fails with `Not implemented: <function>`; your job is to make the tests pass. The tests are the specification: read them first. They are practice feedback, not grading.
 
-**Check questions.** Every lesson has a few questions. Answer first, then read the explanation of why. Recap steps at the end of each module have no code: they go back over what each step solved and what a team does with it at work.
+**Check questions.** Every lesson has a few questions. Answer first, then read the explanation of why. Recap steps at the end of each module have no code and no tests: they go back over what each step solved and what a team does with it at work, and give you a `notes.md` file for your own takeaways.
 
 **Everything is offline.** No step needs an API key, a network connection or a paid service. You do not need Claude Code installed to complete the course, although you get more from it if you try each idea in your own repository as you go.
 

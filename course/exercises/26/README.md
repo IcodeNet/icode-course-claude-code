@@ -2,13 +2,13 @@
 
 ## Concept
 
-Agent plans come with usage limits, and long-running work hits them. When that happens, every running agent stops mid-task with a message that says when the limit resets, for example:
+Agent plans come with usage limits, and long-running work hits them. When that happens, every running agent stops mid-task with a message that says when the limit resets, such as this one (the exact wording varies by product and plan):
 
 ```text
 You've hit your 5-hour limit · resets 3:40pm
 ```
 
-At Harbour Analytics this used to mean a wasted evening: the agents stopped at six, nobody was watching, and the work sat idle until someone noticed the next morning. The fix is a small routine that needs no person at all:
+Without a routine, this means a wasted evening: the agents stop at six, nobody is watching, and the work sits idle until someone notices the next morning. Harbour Analytics uses a small routine that needs no person at all:
 
 1. Record the exact reset time and which agents stopped, and what each was doing.
 2. Schedule **one** wake-up for two minutes after the reset.
@@ -30,6 +30,8 @@ Why a senior engineer cares: a limit is a predictable, timed interruption, which
 **The chain keeps going.** Scheduled checks from step 5.1 keep running during the wait. A check that fires before the reset does no work; it only confirms that the resume wake-up exists, and creates it if it is missing. No one is asked: resuming after a limit is routine, not an owner decision.
 
 **Spend less in the first place.** The cheapest limit is the one you do not hit: the standard model for everyday work, a larger model only for critical reviews, one at a time, and an agent cap that matches your plan. Subagents count towards the same limits as the conversation that starts them.
+
+Source: [Create custom subagents](https://code.claude.com/docs/en/sub-agents).
 
 ## Check questions
 

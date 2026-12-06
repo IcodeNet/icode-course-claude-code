@@ -39,7 +39,11 @@ Why a senior engineer cares: skills are how a team's way of working becomes reus
 
 Unknown fields are ignored without an error, so a misspelt field silently does nothing.
 
+Source: [Extend Claude with skills](https://code.claude.com/docs/en/skills).
+
 **Progressive loading.** The listing of skill descriptions is cheap; each skill's full body costs context only when it runs. That is why long reference material belongs in a skill, not in `CLAUDE.md`. The combined description and `when_to_use` text is cut off at 1,536 characters in the listing, so put the main use case first.
+
+Source: [Extend Claude with skills](https://code.claude.com/docs/en/skills).
 
 **Who may run it.** A skill that does something with side effects a person should choose (deploying, publishing, sending a message) should set `disable-model-invocation: true`. The model then never sees it in the listing and cannot start it on its own; a person runs it deliberately. This is one of the simplest owner gates you can build.
 

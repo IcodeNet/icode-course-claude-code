@@ -47,7 +47,7 @@ options:
   - committed-locally
 answer: committed-locally
 explanation: >-
-  A branch and a SHA show commits exist, but without a pull request (or a visible remote branch) nobody else can see
+  A branch and a SHA show commits exist, but without a pull request nobody else can see
   them. That is committed-locally, however finished the code feels to its author.
 ```
 

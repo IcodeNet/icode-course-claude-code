@@ -20,9 +20,13 @@ Why a senior engineer cares: "the agent ignored our rule" is often "the agent ne
 
 **Load order.** Claude Code loads instruction files from the broadest scope to the most specific: the managed policy file, then the user file, then `CLAUDE.md` (or `.claude/CLAUDE.md`) and `CLAUDE.local.md` in every directory from the filesystem root down to the working directory. Within one directory, `CLAUDE.local.md` comes after `CLAUDE.md`. Files in subdirectories below the working directory are not loaded at launch: each one loads the first time the agent reads or edits a file in that subdirectory.
 
+Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
+
 **Concatenated, not overridden.** All the files are added to the context; none replaces another. Content read later sits closer to the work, but nothing makes the later file win. If two files contradict each other, the agent may follow either one. That is why contradictions are a defect to find and remove, not a precedence puzzle to rely on.
 
-**AGENTS.md by default.** When there is no `CLAUDE.md` or `CLAUDE.local.md` at or above the working directory, Claude Code reads `AGENTS.md` in their place. When a `CLAUDE.md` exists, it reads the `CLAUDE.md` files only, unless one of them imports `AGENTS.md`. Settings can change this default; the resolver you write models the default.
+**AGENTS.md by default.** When there is no `CLAUDE.md` or `CLAUDE.local.md` at or above the working directory, Claude Code reads `AGENTS.md` in their place. When a `CLAUDE.md` exists, it reads the `CLAUDE.md` files only, unless one of them imports `AGENTS.md`. Settings can change this default, and older versions and some sessions do not read `AGENTS.md` at all; the resolver you write models the default. The one-line `CLAUDE.md` that imports `AGENTS.md` behaves the same everywhere, which is why the kit recommends it.
+
+Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
 
 **A team precedence rule: add, never relax.** Because the agent itself does not resolve conflicts, the team does it in review, with one rule borrowed from the head office: a more specific file may add a rule or tighten one, but never relax one. A repository may forbid what a person's own file allows; a subdirectory may require extra checks; nothing more specific may allow what something broader forbids or requires. The same rule governs a product repository's own `AGENTS.md` relative to the head office: it adds restrictions inside that repository, and never weakens the head office's rules.
 
@@ -78,7 +82,7 @@ Implement the **precedence resolver** in `index.ts`. `ancestors(dir)` is given.
 
 - `loadOrder(cwd, existing, touched)`: the files a session loads, in order, using only files in `existing` and never the same file twice:
   1. `MANAGED`, then `USER`.
-  2. For each ancestor of `cwd`, root first: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`.
+  2. For each ancestor of `cwd`, root first: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md` (the kit's order within one directory; the docs only fix that `CLAUDE.local.md` comes after `CLAUDE.md`).
   3. If step 2 found none of those three names in any ancestor, load each ancestor's `AGENTS.md` instead.
   4. For each touched file below `cwd`, in order: `CLAUDE.md` then `CLAUDE.local.md` in each directory from just below `cwd` down to the file's own directory. Files outside `cwd` add nothing.
 - `effectivePolicy(statements)`: apply the "add, never relax" rule in load order. The first statement sets a topic; a later `require` or `forbid` replaces an `allow`; a later `allow` after `require` or `forbid` is a `relaxation`; `require` after `forbid` (or the reverse) is a `conflict`. Refused statements leave the earlier one standing and produce a problem naming both sources.

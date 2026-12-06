@@ -2,7 +2,7 @@
 
 ## Concept
 
-Some actions are cheap to undo: an edit, a branch, a pull request. Others are not: money spent, data deleted, a package published, access granted, an e-mail sent to a client, a contract signed. However capable the agent, these wait for a person. The head office calls them **owner gates**, and they apply at every level of autonomy.
+Some actions are cheap to undo: an edit, a branch, a pull request. Others are not: money spent, data deleted, a package published, access granted, an e-mail sent to a client, a contract signed. However capable the agent, these wait for a person. The head office calls them **owner gates**, and they apply at every level of autonomy (the numbered level in `rules/autonomy.md` that says how far agents may act on their own; see step 1.3).
 
 The trick is that waiting must not stop the work. When an agent reaches a gated action, it writes one file in `queue/` with the question and a **recommended default**, and carries on with everything else that does not depend on the answer.
 
@@ -47,7 +47,7 @@ When several apply, the first one is named; the action waits either way.
 ## Check questions
 
 ```question
-prompt: An agent wants to create a database that costs 40 per month for a new report. Which is right?
+prompt: An agent wants to create a database that costs £40 a month for a new report. Which is right?
 options:
   - Create it, because the report is approved work
   - Create the free tier instead without asking, then upgrade later

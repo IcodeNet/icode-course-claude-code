@@ -28,9 +28,15 @@ Why a senior engineer cares: instruction files are the cheapest control you have
 
 **Keep it short.** Claude Code's documentation suggests keeping each `CLAUDE.md` under about 200 lines. Longer files cost context on every turn and are followed less reliably. Move detail into separate files: `rules/core.md` in the head office, or path-scoped files under `.claude/rules/`, which load only when Claude works with matching files.
 
+Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
+
 **Imports.** A `CLAUDE.md` can pull in other files with `@path/to/file`. Relative paths resolve from the file that contains the import, imports can nest up to four hops, and an import inside a code span or a fenced code block is not an import, so `` `@README.md` `` mentions the file without loading it. Imports organise a file but do not save context: imported files load with the file that imports them.
 
-**AGENTS.md and CLAUDE.md together.** Claude Code can read an `AGENTS.md` as the project's instructions when there is no `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. When a `CLAUDE.md` exists, Claude Code reads that instead, so the dependable pattern is the one-line `CLAUDE.md` that imports `AGENTS.md`. Other agents read `AGENTS.md` directly.
+Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
+
+**AGENTS.md and CLAUDE.md together.** Claude Code can read an `AGENTS.md` as the project's instructions when there is no `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. When a `CLAUDE.md` exists, Claude Code reads that instead. Reading `AGENTS.md` directly also needs a recent Claude Code version, and some sessions cannot do it at all. So the dependable pattern, which works in every case, is the one-line `CLAUDE.md` that imports `AGENTS.md`. Other agents read `AGENTS.md` directly.
+
+Source: [How Claude remembers your project](https://code.claude.com/docs/en/memory).
 
 **Contradictions.** If two instructions disagree, the agent may follow either. A linter cannot judge meaning, but it can catch the structural mistakes that lead there: a missing section, an empty one, the same heading twice, a file that has grown too long.
 

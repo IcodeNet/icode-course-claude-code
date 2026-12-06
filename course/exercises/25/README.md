@@ -20,7 +20,7 @@ Why a senior engineer cares: unattended automation fails in two directions. Eith
 **The order of a check.** Every check, before anything else:
 
 1. **PAUSE first.** If `PAUSE` exists at the root of the default branch on the remote (not in the check's own clone, which may be stale), do no work, schedule nothing, report that the head office is paused. Removing `PAUSE` does not restart the chain by itself: the owner restarts it.
-2. **Is continuous mode on?** The rules file says so in one line. If it is off, schedule nothing: turning the line off ends the chain.
+2. **Is continuous mode on?** Continuous mode is the owner's opt-in for this chain of checks: while it is off, nothing runs unattended. The rules file says on or off in one line. If it is off, schedule nothing: turning the line off ends the chain.
 3. **Is anything open?** Open work is an uncommitted change or unpushed branch, an open pull request, a running agent, or a deploy waiting for the owner. If nothing is open and nothing is unblocked, the chain ends, and the final check says so in one line.
 4. **Keep two future checks.** With none, create the next in an hour and a backup 30 minutes later. With one, create its backup. With two, create nothing. A missed check never breaks the chain, and checks never pile up.
 5. **Respect the lock.** If another check started less than 40 minutes ago and has not marked itself finished, this one only confirms the schedule. A long check refreshes its marker, so two checks never work at once.
@@ -29,9 +29,11 @@ Why a senior engineer cares: unattended automation fails in two directions. Eith
 
 **No turn ends with open work and no future check.** A chat that starts work creates its checks in the same turn, before anything else. A new question from the owner does not close open work: the chat answers it and carries on, or leaves a check that will. "I'll do X next" only counts if a scheduled check names X.
 
-**Costs and caps.** Every check spends usage, even one that finds nothing to do: an hourly check with its backup can be dozens of runs a day. Set a usage or spending cap first, keep agents on the standard model, and keep unattended runs within the autonomy level the owner has chosen. Nothing is scheduled at all until the owner says yes.
+**Costs and caps.** Every check spends usage, even one that finds nothing to do: an hourly check with its backup can be dozens of runs a day. Set a usage or spending cap first, keep agents on the standard model, and keep unattended runs within the level of autonomy the owner has chosen (step 1.3). Nothing is scheduled at all until the owner says yes.
 
 **Where schedules run.** Claude Code offers session loops (`/loop`), desktop scheduled tasks on your own machine, and cloud scheduled tasks that need no machine. A schedule tied to a computer needs that computer awake while work runs; on macOS, `caffeinate -i` in a terminal keeps it awake until stopped.
+
+Source: [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks).
 
 ## Check questions
 

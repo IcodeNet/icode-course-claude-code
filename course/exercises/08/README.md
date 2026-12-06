@@ -15,7 +15,7 @@ There is no hands-on in this step. `notes.md` is yours: for each step, write the
 ### 1.2 · Precedence: which instructions apply
 
 - **The problem.** Several instruction files load in one session, all concatenated. A narrower file can quietly contradict a broader one, and the agent may follow either.
-- **Our approach.** Model the load order (managed, user, ancestors root first, local after project, subdirectories on demand, `AGENTS.md` only when no `CLAUDE.md` exists) and resolve statements with "add, never relax", reporting every relaxation and conflict.
+- **Our approach.** Model the load order (managed, user, ancestors root first, local after project, subdirectories on demand, `AGENTS.md` by default only when no `CLAUDE.md` exists, and not at all in older versions or some sessions) and resolve statements with "add, never relax", reporting every relaxation and conflict.
 - **In production?** Partly. Teams rarely parse rules into topics automatically; they apply "add, never relax" in review, and put anything that must hold into enforcement: managed settings, permission deny rules, hooks and branch protection.
 
 ### 1.3 · Protected files

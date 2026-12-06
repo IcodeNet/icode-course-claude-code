@@ -11,9 +11,9 @@ Harbour Analytics runs at most three agents at a time. Each has a brief, its own
 ```text
 slot 1  agent/export-csv   src/export.ts, tests/export.test.ts
 slot 2  agent/docs-refresh docs/
-slot 3  (free)             next in the queue: fix-chart, but it
-                           overlaps src/reports/, which slot 1 does not
-                           touch, so it can start
+slot 3  (free)             next in the queue: fix-chart (src/reports/);
+                           no running slot touches src/reports/,
+                           so it starts
 ```
 
 Why a senior engineer cares: parallel agents are a concurrency problem. The same tools apply as with threads: a bounded pool, explicit ownership of shared resources, and work units that carry everything they need.
@@ -21,6 +21,8 @@ Why a senior engineer cares: parallel agents are a concurrency problem. The same
 ## Theory
 
 **Subagents in Claude Code.** A subagent is defined in a Markdown file with frontmatter (`name`, `description`, and optionally `tools` and `model`) in `.claude/agents/` for a project or `~/.claude/agents/` for you. Its body becomes its system prompt. Claude delegates based on the description, or you name the subagent yourself. Each one runs in its own context window with your permission rules, and its work counts towards the same usage limits as the main conversation.
+
+Source: [Create custom subagents](https://code.claude.com/docs/en/sub-agents).
 
 **A good brief.** Because the subagent knows nothing else, a brief carries:
 

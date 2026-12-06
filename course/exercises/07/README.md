@@ -4,7 +4,7 @@
 
 The files that tell an agent what it may do are the most valuable files in the repository, and the most dangerous for an agent to change. If an agent could edit `AGENTS.md` and merge the edit, every rule in it would be one pull request away from disappearing, and the agent that removed it would be the one that benefits.
 
-So the head office names a set of **protected files**: `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `rules/`, `prompts/`, `.claude/`, `.github/`, `package.json` and the like. An agent may propose a change to them in a pull request. Only the owner merges it, at every level of autonomy.
+So the head office names a set of **protected files**: `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `rules/`, `prompts/`, `.claude/`, `.github/`, `package.json` and the like. An agent may propose a change to them in a pull request. Only the owner merges it, at every **level of autonomy**. (The head office records how far agents may act on their own as a numbered level in `rules/autonomy.md`: at level 0 a person merges everything, and higher levels let agents merge reviewed work in named repositories. Only the owner raises the level.)
 
 Why a senior engineer cares: "the agent can change its own rules" is the same bug as "a process can grant itself permissions". You close it once, structurally, and then you never have to trust an agent's judgement about it.
 
