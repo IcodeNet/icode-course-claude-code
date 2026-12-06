@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "What goes in AGENTS.md and CLAUDE.md",
+  "description": "What belongs in agent instruction files, how Claude Code loads them, and a linter that checks an AGENTS.md for the sections every agent needs.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

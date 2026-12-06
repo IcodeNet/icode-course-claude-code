@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Owner gates",
+  "description": "Which actions always wait for a person (money, deletion, publishing, permissions, outside messages, legal), and a classifier that routes them to the owner's queue with a safe default.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

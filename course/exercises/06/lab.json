@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Precedence: which instructions apply",
+  "description": "How Claude Code layers managed, user, project, local and subdirectory instructions, and a resolver that refuses any later rule that relaxes an earlier one.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Review findings and the merge gate",
+  "description": "How independent review, severity-graded findings, CI on the exact commit and small pull requests combine into one merge decision, and the gate that makes it.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "No secrets: a diff scanner",
+  "description": "Why secrets never enter a repository and a committed one counts as leaked, and a scanner that checks the lines a diff adds before anything is pushed.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

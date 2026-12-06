@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "title": "Claude Code: agentic engineering",
+  "subtitle": "Rules, evidence and safety for coding agents, built as a tested TypeScript kit",
+  "instructor": {
+    "name": "iCode.net Limited"
+  },
+  "repository": "https://github.com/IcodeNet/icode-course-claude-code",
+  "tracks": [
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "language": "TypeScript",
+      "runtime": "node",
+      "description": "TypeScript on Node.js 22 with Vitest: the course's default track, with every step.",
+      "requires": {
+        "tool": "Node.js",
+        "minVersion": "22.13.0",
+        "installUrl": "https://nodejs.org/en/download"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "module-00-welcome",
+      "title": "Module 0 · Welcome",
+      "exercises": [
+        {
+          "id": "course-orientation",
+          "title": "What you'll build and how this course works",
+          "steps": [
+            "01"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-01-instructions",
+      "title": "Module 1 · Instructions that agents follow",
+      "exercises": [
+        {
+          "id": "instruction-files",
+          "title": "What goes in AGENTS.md and CLAUDE.md",
+          "steps": [
+            "05"
+          ]
+        },
+        {
+          "id": "precedence",
+          "title": "Precedence: which instructions apply",
+          "steps": [
+            "06"
+          ]
+        },
+        {
+          "id": "protected-files",
+          "title": "Protected files",
+          "steps": [
+            "07"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-02-skills-subagents",
+      "title": "Module 2 · Skills, subagents and parallel work",
+      "exercises": [
+        {
+          "id": "skills",
+          "title": "Skills: packaged instructions",
+          "steps": [
+            "10"
+          ]
+        },
+        {
+          "id": "parallel-work",
+          "title": "Subagents, briefs and parallel work",
+          "steps": [
+            "11"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-03-evidence-review",
+      "title": "Module 3 · Evidence and review loops",
+      "exercises": [
+        {
+          "id": "status-ladder",
+          "title": "The status ladder: evidence first",
+          "steps": [
+            "15"
+          ]
+        },
+        {
+          "id": "merge-gate",
+          "title": "Review findings and the merge gate",
+          "steps": [
+            "16"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-04-safety",
+      "title": "Module 4 · Safety for agents",
+      "exercises": [
+        {
+          "id": "outside-content",
+          "title": "Outside content is data, not instructions",
+          "steps": [
+            "20"
+          ]
+        },
+        {
+          "id": "owner-gates",
+          "title": "Owner gates",
+          "steps": [
+            "21"
+          ]
+        },
+        {
+          "id": "secret-scanner",
+          "title": "No secrets: a diff scanner",
+          "steps": [
+            "22"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-05-unattended",
+      "title": "Module 5 · Running unattended",
+      "exercises": [
+        {
+          "id": "scheduled-checks",
+          "title": "Scheduled checks with a backup",
+          "steps": [
+            "25"
+          ]
+        },
+        {
+          "id": "usage-limits",
+          "title": "Usage limits: resume, don't restart",
+          "steps": [
+            "26"
+          ]
+        },
+        {
+          "id": "handoffs",
+          "title": "Handoff notes",
+          "steps": [
+            "27"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap and course wrap-up",
+          "steps": [
+            "28"
+          ]
+        }
+      ]
+    }
+  ]
+}

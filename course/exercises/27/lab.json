@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Handoff notes",
+  "description": "Why every session ends with a dated note of what is done, what is in flight and the exact next step, and a parser and validator that keep those notes usable by a fresh session.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

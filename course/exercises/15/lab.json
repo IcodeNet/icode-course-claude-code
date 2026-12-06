@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "The status ladder: evidence first",
+  "description": "Why nothing is done without an artefact someone else can check, the status ladder from planned to complete, and a validator that downgrades any claim its evidence does not support.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

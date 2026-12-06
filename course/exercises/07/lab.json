@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Protected files",
+  "description": "Why the files that hold an agent's rules are changed only by their owner, and a check that splits any change touching them into a separate pull request.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

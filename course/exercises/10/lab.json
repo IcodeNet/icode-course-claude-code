@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Skills: packaged instructions",
+  "description": "How skills package a repeatable procedure so it loads only when needed, and a router that reads SKILL.md files and shows why a good description matters.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}
