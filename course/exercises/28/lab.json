@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "title": "Recap and course wrap-up",
+  "description": "What each Module 5 step solved and what a team does at work, the whole course on one page, and where to go next. No hands-on.",
+  "runtime": "node",
+  "entry": "notes.md",
+  "isRecap": true,
+  "task": "Read the recap and note your takeaways in notes.md, then go on. This step has no tests to run."
+}

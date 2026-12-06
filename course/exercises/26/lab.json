@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Usage limits: resume, don't restart",
+  "description": "What to do when agent work stops on a usage limit: record the reset, schedule one wake-up just after it, and resume each stopped agent where it stopped.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

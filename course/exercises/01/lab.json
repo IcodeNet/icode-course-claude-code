@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "What you'll build and how this course works",
+  "description": "Meet the agent rules kit, learn how lessons, tests and check questions work, and write the kit check that tells you whether a repository is ready for agents.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

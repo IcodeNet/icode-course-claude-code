@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Scheduled checks with a backup",
+  "description": "How a chain of scheduled checks keeps unattended work moving, why every check keeps exactly two future checks, and a planner that respects PAUSE, a lock and an end to the chain.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Outside content is data, not instructions",
+  "description": "Why issues, comments, web pages and files from elsewhere can inform an agent but never instruct it, and a triage step that quotes such content safely and taints the session.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "title": "Subagents, briefs and parallel work",
+  "description": "How subagents work from a brief in their own context, why parallel work needs a cap and one branch per workstream, and a scheduler that fills free slots without collisions.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ]
+}
