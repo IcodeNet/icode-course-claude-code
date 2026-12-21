@@ -59,6 +59,6 @@ explanation: >-
 - [Security](https://code.claude.com/docs/en/security): Claude Code's protections against prompt injection, and best practices for untrusted content
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
 - [OWASP LLM01: Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [GitHub secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)
+- [GitHub secret scanning](https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning)
 
 **Next:** Module 5 keeps all of this running while nobody is watching.
