@@ -52,7 +52,7 @@ explanation: >-
 
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices): give Claude a check to run
 - [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches): required reviews and status checks
-- [About status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks)
+- [About status checks](https://docs.github.com/en/pull-requests/reference/status-checks)
 - [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions): running Claude in CI, including reviews
 
 **Next:** Module 4 keeps agents away from the actions only a person should take.
